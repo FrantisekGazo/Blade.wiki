@@ -1,0 +1,58 @@
+# @Extra
+Annotation for generating `newIntent()` methods for your [Activity](http://developer.android.com/reference/android/app/Activity.html) or [Service](http://developer.android.com/reference/android/app/Service.html) classes.
+
+Without using this library you would have to write this:
+
+```Java
+public class MyActivity extends Activity {
+
+    private static final String EXTRA_TEXT = "extra_text";
+    private static final String EXTRA_DATA = "arg_data";
+
+    public static Intent newIntent(Contaxt context, String text, MyData data) {
+        Intent intent = new Intent(context, MyActivity.class);
+        intent.putExtra(EXTRA_TEXT, text);
+        intent.putExtra(EXTRA_DATA, data);
+        return intent;
+    }
+
+    private String mText;
+    private MyData mData;
+
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        Bundle extras = getIntent().getExtras();
+        mText = extras.getString(EXTRA_TEXT);
+        mData = (MyData) extras.getParcelable(EXTRA_DATA);
+    }
+}
+```
+
+But with this library you can write this:
+
+```Java
+public class MyActivity extends Activity {
+
+    @Extra
+    String mText;
+    @Extra
+    MyData mData;
+
+}
+```
+
+Class `blade.I` (= Intent) is automatically generated for you.
+This class contains 2 methods for each `Activity` class with annotated arguments:
+* ` Intent forX(Context c, T1 extra1[, T2 extra2, ...]) ` - Creates new `Intent` which can be used for starting new activity. This lets you add additional flags to this intent.
+* ` void startX(Context c, T1 extra1[, T2 extra2, ...]) ` - Creates new `Intent` and starts new activity.
+
+e.g. for `MyActivity` class it contains methods named `forMyActivity` and `startMyActivity` with 2 parameters: `String` and `MyData`.
+So you can easily start new Activity by calling:
+```Java
+I.startMyActivity(context, "some-string", new MyData());
+```
+And given values will be set to corresponding attributes annotated with `@Extra` at the beginning of `onCreate(Bundle)` method
+(in `Service`/`IntentService` at the beginning of `onStartCommand(Intent, int, int)`/`onHandleIntent(Intent)`).
+
+Class `blade.I` is not `final` so that you can extend it and add more methods.
