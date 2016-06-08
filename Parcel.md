@@ -1,3 +1,5 @@
+**Parcel** module provides [@Parcel](#parcel) and [@ParcelIgnore](#parcelignore) annotation.
+
 # @Parcel
 Annotation for generating [Parcelable](http://developer.android.com/reference/android/os/Parcelable.html) implementation.
 

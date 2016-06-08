@@ -1,3 +1,5 @@
+**Arg** module provides [@Arg](#arg) annotation.
+
 # @Arg
 Annotation for generating `newInstance()` methods for your [Fragment](http://developer.android.com/reference/android/app/Fragment.html) classes.
 

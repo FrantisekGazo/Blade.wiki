@@ -1,3 +1,5 @@
+**Presenter** module provides [@Presenter](#presenter) annotation and few support classes.
+
 # @Presenter
 Annotation for implementing MVP architecture.
 

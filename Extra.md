@@ -1,3 +1,5 @@
+**Extra** module provides [@Extra](#extra) annotation.
+
 # @Extra
 Annotation for generating `newIntent()` methods for your [Activity](http://developer.android.com/reference/android/app/Activity.html) or [Service](http://developer.android.com/reference/android/app/Service.html) classes.
 

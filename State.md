@@ -1,3 +1,5 @@
+**State** module provides [@State](#state) annotation.
+
 # @State
 Annotation for simplifying state management.
 
