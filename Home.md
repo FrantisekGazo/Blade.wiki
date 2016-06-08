@@ -15,3 +15,6 @@ This library is divided into several **modules**. Each module provides different
 * [Parcel](https://github.com/FrantisekGazo/Blade/wiki/parcel)
 * [Presenter](https://github.com/FrantisekGazo/Blade/wiki/presenter)
 * [State](https://github.com/FrantisekGazo/Blade/wiki/state)
+
+Special annotation:
+* [@Blade](https://github.com/FrantisekGazo/Blade/wiki/@blade)
