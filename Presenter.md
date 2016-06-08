@@ -1,7 +1,7 @@
 # @Presenter
 Annotation for implementing MVP architecture.
 
-![mvp architecture](../website/static/mvp.png)
+[[/res/mvp.png]]
 
 ### How to implement:
 
