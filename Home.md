@@ -8,7 +8,7 @@ Android library for boilerplate destruction - *"Just code what is worth coding"*
 * No reflection used!
 * Consists of modules.
 
-# Usage
+# Modules
 This library is divided into several **modules**. Each module provides different annotation and support classes:
 * [Arg](https://github.com/FrantisekGazo/Blade/wiki/arg)
 * [Extra](https://github.com/FrantisekGazo/Blade/wiki/extra)
@@ -18,3 +18,37 @@ This library is divided into several **modules**. Each module provides different
 
 Special annotation:
 * [@Blade](https://github.com/FrantisekGazo/Blade/wiki/@blade)
+
+# Usage
+Create `blade.json` file in application directory with Blade modules you need: (or [download](https://github.com/FrantisekGazo/Blade/blob/master/sample/blade.json) from sample app)
+```
+{
+    "modules": [
+        "arg",
+        "extra",
+        "mvp",
+        "parcel",
+        "state"
+    ]
+}
+```
+
+If you do not provide `blade.json` file, all Blade modules will be used.
+
+Apply Gradle plugin:
+```Gradle
+buildscript {
+    repositories {
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:1.5.0'
+        // Add Blade plugin
+        classpath 'eu.f3rog.blade:plugin:2.2.0-beta4'
+    }
+}
+
+apply plugin: 'com.android.application'
+// Apply Blade plugin
+apply plugin: 'blade'
+```
