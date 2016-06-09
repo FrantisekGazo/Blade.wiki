@@ -52,3 +52,7 @@ apply plugin: 'com.android.application'
 // Apply Blade plugin
 apply plugin: 'blade'
 ```
+
+### NOTE:
+
+This library uses `com.neenbedankt.android-apt` plugin. You **don't** need to apply it explicitly.
