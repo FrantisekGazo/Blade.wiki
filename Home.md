@@ -53,6 +53,8 @@ apply plugin: 'com.android.application'
 apply plugin: 'blade'
 ```
 
-### NOTE:
-
+#### NOTE:
 This library uses `com.neenbedankt.android-apt` plugin. You **don't** need to apply it explicitly.
+
+#### NOTE:
+If you change used annotations - e.g. some field had some annotation and you add another or you remove some - please run a clean build after such changes.
