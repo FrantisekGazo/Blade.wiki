@@ -118,3 +118,9 @@ and when it is recreated from state `IPresenter.onCreate(Object)` is called with
 The parameter in `IPresenter.onCreate(Object)` and `IPresenter.onSaveState(Object)` is intentionally of type `java.util.Object` (during runtime presenter gets `android.os.Bundle`). 
 This way thanks to using `@State` instead of manually storing values to and from `Bundle` you can **unit test your presenters**!
 So make sure you keep presenters in pure Java and use this possibility to improve your tests ;)
+
+### Presenters inside ViewPager
+
+In case you want to use `android.support.v4.app.FragmentStatePagerAdapter` for Fragments inside your ViewPager,
+use instead [MvpFragmentStatePagerAdapter](https://github.com/FrantisekGazo/Blade/blob/master/module/mvp/src/main/java/blade/mvp/MvpFragmentStatePagerAdapter.java).
+This implementation ensures that presenters are destroyed correctly when needed.
