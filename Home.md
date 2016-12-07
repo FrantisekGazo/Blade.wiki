@@ -10,11 +10,11 @@ Android library for boilerplate destruction - *"Just code what is worth coding"*
 
 # Modules
 This library is divided into several **modules**. Each module provides different annotation and support classes:
-* [Arg](https://github.com/FrantisekGazo/Blade/wiki/arg)
-* [Extra](https://github.com/FrantisekGazo/Blade/wiki/extra)
-* [Parcel](https://github.com/FrantisekGazo/Blade/wiki/parcel)
-* [Presenter](https://github.com/FrantisekGazo/Blade/wiki/presenter)
-* [State](https://github.com/FrantisekGazo/Blade/wiki/state)
+* [arg](https://github.com/FrantisekGazo/Blade/wiki/arg)
+* [extra](https://github.com/FrantisekGazo/Blade/wiki/extra)
+* [parcel](https://github.com/FrantisekGazo/Blade/wiki/parcel)
+* [mvp](https://github.com/FrantisekGazo/Blade/wiki/mvp)
+* [state](https://github.com/FrantisekGazo/Blade/wiki/state)
 
 Special annotation:
 * [@Blade](https://github.com/FrantisekGazo/Blade/wiki/@blade)

@@ -1,13 +1,15 @@
-**State** module provides [@State](#state) annotation.
+**state** module provides [@State](#state) annotation.
 
 # @State
 Annotation for simplifying state management.
 
-For each class containing attributes annotated with `@State` Blade will generate helper class named NameOfClass`_Helper` with 2 static methods for state management:
+For each class `T` containing attributes annotated with `@State` 
+will Blade generate helper class named `T_Helper` with 2 static methods for state management:
 * `saveState(Bundle)`
 * `restoreState(Bundle)`
 
-Classes extending from `Fragment`, `Activity` or `View` are managed automatically, so you don't need to call `saveState(Bundle)` or `restoreState(Bundle)`.
+Classes extending from `Fragment`, `Activity` or `View` are managed automatically, 
+so you don't need to call `saveState(Bundle)` or `restoreState(Bundle)`.
 But other classes has to call these 2 generated methods when needed.
 
 Without using this library you would have to write this:
