@@ -20,7 +20,23 @@ Special annotation:
 * [@Blade](https://github.com/FrantisekGazo/Blade/wiki/@blade)
 
 # Usage
-Create `blade.json` file in application directory with Blade modules you need: (or [download](https://github.com/FrantisekGazo/Blade/blob/master/sample/blade.json) from sample app)
+##1. Create configuration file
+named `blade.yaml` in application directory with Blade modules you need: (or [download](https://github.com/FrantisekGazo/Blade/blob/master/sample/blade.yaml) from sample app)
+```
+modules:
+  - arg
+  - extra
+  - mvp
+  - parcel
+  - state
+```
+
+If you do not provide the configuration file, all Blade modules will be used.
+
+**When you change the file run gradle sync in order to refresh dependencies!**
+
+**JSON** format is still supported (as it was used by older versions).
+So if you want you can create `blade.json` instead. 
 ```
 {
     "modules": [
@@ -33,18 +49,16 @@ Create `blade.json` file in application directory with Blade modules you need: (
 }
 ```
 
-If you do not provide `blade.json` file, all Blade modules will be used.
-
-Apply Gradle plugin:
+##2. Apply Gradle plugin:
 ```Gradle
 buildscript {
     repositories {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:1.5.0'
+        classpath 'com.android.tools.build:gradle:2.2.2'
         // Add Blade plugin
-        classpath 'eu.f3rog.blade:plugin:2.x.y'
+        classpath 'eu.f3rog.blade:plugin:2.5.0'
     }
 }
 
@@ -54,7 +68,11 @@ apply plugin: 'blade'
 ```
 
 #### NOTE:
-This library uses `com.neenbedankt.android-apt` plugin. You **don't** need to apply it explicitly.
+It is recommended to use android gradle plugin **2.2** or higher.
+ 
+If you use older version of the android gradle plugin (**min 1.5.0** is allowed) then you need to apply **apt** plugin.
+Read [this](https://bitbucket.org/hvisser/android-apt) for more information.
+
 
 #### NOTE:
 If you change used annotations - e.g. some field had some annotation and you add another or you remove some - please run a clean build after such changes.
