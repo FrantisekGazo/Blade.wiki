@@ -31,8 +31,6 @@ modules:
   - state
 ```
 
-If you do not provide the configuration file, all Blade modules will be used.
-
 **When you change the file run gradle sync in order to refresh dependencies!**
 
 **JSON** format is still supported (as it was used by older versions).
