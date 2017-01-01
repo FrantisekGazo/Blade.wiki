@@ -52,3 +52,32 @@ public class MyActivity extends Activity {
 
 }
 ```
+
+## Custom serialization
+
+Since version `2.6.0` you can supply a class parameter to the annotation. 
+This class should implement the [blade.Bundler](https://github.com/FrantisekGazo/Blade/blob/master/core/src/main/java/blade/Bundler.java) interface 
+and you can use it to provide custom serialisation and deserialisation for your types.
+
+Example:
+```Java
+public class MyActivity extends Activity {
+
+    @State(MyTypeBundler.class)
+    MyType mMyType;
+}
+```
+
+```Java
+public class MyTypeBundler implements Bundler<MyType> {
+
+    void save(@Nullable final MyType value, @NonNull final Bundle state) {
+        // save given value to the state
+    }
+    
+    @Nullable
+    MyType restore(@NonNull final Bundle state) {
+        // restore and return value from state
+    }
+}
+```
