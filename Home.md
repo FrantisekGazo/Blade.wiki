@@ -56,7 +56,7 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:2.2.2'
         // Add Blade plugin
-        classpath 'eu.f3rog.blade:plugin:2.6.1'
+        classpath 'eu.f3rog.blade:plugin:2.6.4'
     }
 }
 

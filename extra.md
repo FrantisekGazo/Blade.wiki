@@ -9,7 +9,7 @@ Without using this library you would have to write this:
 public class MyActivity extends Activity {
 
     private static final String EXTRA_TEXT = "extra_text";
-    private static final String EXTRA_DATA = "arg_data";
+    private static final String EXTRA_DATA = "extra_data";
 
     public static Intent newIntent(Contaxt context, String text, MyData data) {
         Intent intent = new Intent(context, MyActivity.class);
@@ -45,16 +45,16 @@ public class MyActivity extends Activity {
 ```
 
 Class `blade.I` (= Intent) is automatically generated for you.
-This class contains 2 methods for each `Activity` class with annotated arguments:
+This class contains 2 methods for each `Activity` class with annotated fields:
 * ` Intent forX(Context c, T1 extra1[, T2 extra2, ...]) ` - Creates new `Intent` which can be used for starting new activity. This lets you add additional flags to this intent.
 * ` void startX(Context c, T1 extra1[, T2 extra2, ...]) ` - Creates new `Intent` and starts new activity.
 
-e.g. for `MyActivity` class it contains methods named `forMyActivity` and `startMyActivity` with 2 parameters: `String` and `MyData`.
+e.g. for `MyActivity` class it contains methods named `forMyActivity(Context,String,MyData)` and `startMyActivity(Context,String,MyData)`.
 So you can easily start new Activity by calling:
 ```Java
 I.startMyActivity(context, "some-string", new MyData());
 ```
-And given values will be set to corresponding attributes annotated with `@Extra` at the beginning of `onCreate(Bundle)` method
+And given values will be injected to corresponding fields annotated with `@Extra` at the beginning of `onCreate(Bundle)` method
 (in `Service`/`IntentService` at the beginning of `onStartCommand(Intent, int, int)`/`onHandleIntent(Intent)`).
 
 Class `blade.I` is not `final` so that you can extend it and add more methods.
@@ -63,7 +63,7 @@ Class `blade.I` is not `final` so that you can extend it and add more methods.
 
 Since version `2.6.0` you can supply a class parameter to the annotation. 
 This class should implement the [blade.Bundler](https://github.com/FrantisekGazo/Blade/blob/master/core/src/main/java/blade/Bundler.java) interface 
-and you can use it to provide custom serialisation and deserialisation for your types.
+and you can use it to provide custom serialization and deserialization for your types.
 
 Example:
 ```Java
