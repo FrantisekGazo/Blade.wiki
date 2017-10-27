@@ -59,6 +59,11 @@ And given values will be injected to corresponding fields annotated with `@Extra
 
 Class `blade.I` is not `final` so that you can extend it and add more methods.
 
+## `launchMode:singleTop` Activity
+
+This module also supports Activities with [launchMode:singleTop](https://developer.android.com/guide/topics/manifest/activity-element.html#lmode).
+The fields annotated with `@Extra` are also injected at the beginning of `onNewIntent(Intent)`.
+
 ## Custom serialization
 
 Since version `2.6.0` you can supply a class parameter to the annotation. 
