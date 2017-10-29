@@ -11,7 +11,7 @@ public class MyActivity extends Activity {
     private static final String EXTRA_TEXT = "extra_text";
     private static final String EXTRA_DATA = "extra_data";
 
-    public static Intent newIntent(Contaxt context, String text, MyData data) {
+    public static Intent newIntent(Context context, String text, MyData data) {
         Intent intent = new Intent(context, MyActivity.class);
         intent.putExtra(EXTRA_TEXT, text);
         intent.putExtra(EXTRA_DATA, data);
