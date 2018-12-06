@@ -1,3 +1,5 @@
+## DEPRECATED - This module should be considered deprecated because it doesn't support the latest dagger version and Android has now a better implementation of [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) that's recommended and maintained by Google
+
 **NOTE**: This module has been refactored in **v2.4.0**
 
 **mvp** module does not provide any additional annotation.
