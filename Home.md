@@ -54,9 +54,9 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:2.2.2'
+        classpath 'com.android.tools.build:gradle:3.2.1'
         // Add Blade plugin
-        classpath 'eu.f3rog.blade:plugin:2.7.1'
+        classpath 'eu.f3rog.blade:plugin:2.7.2'
     }
 }
 
@@ -66,9 +66,9 @@ apply plugin: 'blade'
 ```
 
 #### NOTE:
-It is recommended to use android gradle plugin **2.2** or higher.
+It is recommended to use android gradle plugin **3.0.0** or higher.
  
-If you use older version of the android gradle plugin (**min 1.5.0** is allowed) then you need to apply **apt** plugin.
+If you use older version of the android gradle plugin, then you need to apply **apt** plugin.
 Read [this](https://bitbucket.org/hvisser/android-apt) for more information.
 
 
